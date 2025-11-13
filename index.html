@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Estacionamento • Projeto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <h1>Sistema de Estacionamento</h1>
+      <div class="header-actions">
+        <label class="toggle">
+          <input id="themeToggle" type="checkbox" />
+          <span>Modo Escuro</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Formulário -->
+    <section class="card form-card">
+      <h2>Registrar Veículo</h2>
+      <form id="vehicleForm" novalidate>
+        <div class="field">
+          <label for="vehicleName">Nome do Veículo</label>
+          <input id="vehicleName" name="vehicleName" type="text" placeholder="Ex: Fusca 1977" required />
+          <small class="hint">Digite o modelo/nome para facilitar a identificação.</small>
+        </div>
+
+        <div class="field">
+          <label for="plate">Placa</label>
+          <input id="plate" name="plate" type="text" placeholder="Ex: ABC1A23 ou ABC-1234" required />
+        </div>
+
+        <div class="field">
+          <label for="hourlyRate">Preço por Hora (R$)</label>
+          <input id="hourlyRate" name="hourlyRate" type="number" step="0.01" min="0" placeholder="Ex: 5.00" required />
+        </div>
+
+        <div class="actions-row">
+          <button class="btn primary" type="submit">Registrar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Painel de veículos e controles -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Veículos Estacionados</h2>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Buscar por placa ou nome..." />
+          <button id="exportHistoryBtn" class="btn">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="vehicleTable" class="table">
+          <thead>
+            <tr>
+              <th>Veículo</th>
+              <th>Placa</th>
+              <th>Entrada</th>
+              <th>Tempo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Linhas dinâmicas -->
+          </tbody>
+        </table>
+        <p id="emptyVehicles" class="empty-message">Nenhum veículo estacionado.</p>
+      </div>
+
+      <hr />
+
+      <h3>Histórico</h3>
+      <div class="table-wrap">
+        <table id="historyTable" class="table">
+          <thead>
+            <tr>
+              <th>Veículo</th>
+              <th>Placa</th>
+              <th>Tempo (horas)</th>
+              <th>Valor (R$)</th>
+              <th>Entrada</th>
+              <th>Saída</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Histórico dinâmico -->
+          </tbody>
+        </table>
+        <p id="emptyHistory" class="empty-message">Ainda não há histórico.</p>
+      </div>
+
+      <div class="controls-row">
+        <button id="clearHistoryBtn" class="btn danger">Limpar Histórico</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de saída -->
+  <div id="exitModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+      <h3 id="exitModalTitle">Registrar Saída</h3>
+      <div class="modal-body" id="exitModalBody">
+        <!-- Conteúdo injetado -->
+      </div>
+      <div class="modal-actions">
+        <button id="confirmExitBtn" class="btn primary">Confirmar Pagamento</button>
+        <button id="cancelExitBtn" class="btn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
